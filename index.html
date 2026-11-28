@@ -250,6 +250,45 @@ summary{font-family:var(--display);font-weight:400;font-size:1.15rem}
 .cierre h2{font-style:italic}
 .cierre .user{font-size:1.4rem}
 footer .wrap{font-style:italic}
+
+/* ---------- Cesta ---------- */
+.cesta-btn{font:inherit;font-family:var(--display);font-size:1.05rem;background:var(--mango);color:var(--rosa-suave);border:0;border-radius:999px;padding:7px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;flex:none}
+.cesta-btn span{background:var(--rosa-suave);color:var(--clara);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.8rem;font-family:var(--body);padding:0 6px}
+.card .acciones{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.btn-cesta{font:inherit;font-family:var(--display);font-size:1.05rem;background:var(--rosa);color:var(--clara);border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+.btn-cesta:hover{filter:brightness(1.08)}
+.btn-cesta.en{background:var(--marisma)}
+.card .comprar{margin-top:0;font-size:.95rem}
+.velo{position:fixed;inset:0;background:rgba(40,12,22,.45);z-index:40}
+.cesta{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--papel);z-index:41;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(40,12,22,.3);
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 22px;overflow-y:auto}
+.cesta-cab{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--linea);padding-bottom:12px}
+.cesta-cab h2{font-style:italic;font-size:1.9rem}
+.cerrar{font:inherit;font-size:2rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--tinta);padding:4px 8px}
+.linea-cesta{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--linea)}
+.linea-cesta img{width:64px;height:80px;object-fit:cover;border:4px solid #fff;box-shadow:0 1px 3px rgba(70,40,20,.2)}
+.linea-cesta b{font-family:var(--display);font-weight:400;font-size:1.15rem;display:block}
+.cant{display:inline-flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+.cant button{font:inherit;width:28px;height:28px;border-radius:50%;border:1px solid var(--linea);background:var(--cal);cursor:pointer;line-height:1;color:var(--tinta)}
+.cant button:disabled{opacity:.4;cursor:default}
+.cant .quitar{width:auto;height:auto;border:0;border-radius:0;background:none;font-size:.9rem;font-style:italic;color:var(--gris);text-decoration:underline;padding:0;margin-left:4px}
+.linea-cesta .imp{font-family:var(--display);font-size:1.1rem;white-space:nowrap}
+.totales{display:grid;gap:6px;padding:16px 0;font-size:1.05rem}
+.totales div{display:flex;justify-content:space-between}
+.totales .total{font-family:var(--display);font-size:1.45rem;border-top:1px solid var(--linea);padding-top:10px;margin-top:4px}
+.aviso-envio{background:var(--melo-claro);border-radius:4px;padding:10px 12px;font-size:1rem}
+.barra{height:6px;border-radius:9px;background:var(--linea);margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--rosa)}
+.nota label{display:block;font-style:italic;margin:14px 0 6px}
+.nota textarea{width:100%;font:inherit;font-size:1rem;border:1px solid var(--linea);border-radius:4px;padding:8px;background:#fff;color:var(--tinta);resize:vertical;min-height:60px}
+#paypal-botones{margin-top:16px;min-height:50px}
+.pago-pendiente{margin-top:16px;padding:12px;border:1px dashed var(--gris);border-radius:4px;font-style:italic}
+.vacia{padding:40px 0;text-align:center;font-style:italic;color:var(--gris)}
+.gracias{padding:30px 0;text-align:center}
+.gracias h3{font-family:var(--display);font-weight:400;font-style:italic;font-size:2rem;margin-bottom:10px}
+.legal-mini{font-size:.9rem;color:var(--gris);margin-top:12px}
+.legal-mini a{color:inherit}
+@media (max-width:900px){.top .wrap{flex-wrap:nowrap}}
 </style>
 </head>
 <body>
@@ -267,6 +306,7 @@ footer .wrap{font-style:italic}
       <a href="#opiniones">Opiniones</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <button type="button" class="cesta-btn" id="cesta-abrir" aria-controls="cesta" aria-expanded="false">Cesta <span id="cesta-n">0</span></button>
   </div>
 </header>
 
@@ -333,11 +373,11 @@ footer .wrap{font-style:italic}
 
   <section id="comprar">
     <div class="wrap">
-      <div class="head"><h2>Cómo comprar</h2><p>La venta se hace en Vinted para que tu pago esté protegido.</p></div>
+      <div class="head"><h2>Cómo comprar</h2><p>Compra aquí mismo con tarjeta o PayPal, sin crear cuenta. Si lo prefieres, cada par sigue también en Vinted.</p></div>
       <ol class="pasos">
-        <li><h3>Elige tu par</h3><p>Filtra por estilo y piensa en el color de tu traje o tu mantón.</p></li>
-        <li><h3>Ábrelo en Vinted</h3><p>Pulsa en la foto. Verás el anuncio con más fotos y podrás preguntarme por otros colores.</p></li>
-        <li><h3>Compra con protección</h3><p>Pagas en Vinted y el dinero no me llega hasta que recibes los pendientes y das el visto bueno.</p></li>
+        <li><h3>Elige tu par</h3><p>Filtra por estilo y piensa en el color de tu traje, tu mantón o tu vestido.</p></li>
+        <li><h3>Añádelo a la cesta</h3><p>Pulsa «Añadir a la cesta». El envío cuesta 4,50 € y es gratis a partir de 25 €.</p></li>
+        <li><h3>Paga con tarjeta o PayPal</h3><p>El pago lo gestiona PayPal, con tarjeta y sin necesidad de cuenta. Te los envío en uno o dos días laborables.</p></li>
       </ol>
     </div>
   </section>
@@ -377,8 +417,10 @@ footer .wrap{font-style:italic}
         <h2>Preguntas</h2>
         <details><summary>¿Están usados?</summary><p>No. Son pendientes antiguos pero nuevos: género de la mercería que nunca llegó a venderse. La mayoría conservan la etiqueta o el cartón.</p></details>
         <details><summary>¿Hay más de un par de cada modelo?</summary><p>De algunos sí, y en varios colores. Si un modelo te gusta en otro tono o necesitas varios pares iguales, pregúntame por Vinted.</p></details>
-        <details><summary>¿Hacéis lotes?</summary><p>Sí. Si te llevas varios pares, escríbeme y te preparo un lote con el envío ajustado.</p></details>
-        <details><summary>¿Cuánto tarda el envío?</summary><p>Los envío en uno o dos días laborables. El plazo de entrega depende del transportista que elijas en Vinted.</p></details>
+        <details><summary>¿Hacéis lotes?</summary><p>Sí: a partir de 25 € el envío es gratis. Si quieres un color concreto, escríbelo en la nota de la cesta.</p></details>
+        <details><summary>¿Cuánto cuesta el envío?</summary><p>4,50 € a toda España, con seguimiento. Gratis si tu pedido llega a 25 €. Los envío en uno o dos días laborables.</p></details>
+        <details><summary>¿Necesito cuenta de PayPal?</summary><p>No. Puedes pagar con tarjeta de débito o crédito directamente; PayPal solo procesa el pago de forma segura.</p></details>
+        <details><summary>¿Puedo devolverlos?</summary><p>Sí, tienes 14 días desde que los recibes. Consulta las <a href="condiciones.html">condiciones de venta</a>.</p></details>
       </div>
     </div>
   </section>
@@ -398,10 +440,19 @@ footer .wrap{font-style:italic}
   </section>
 </main>
 
+<div class="velo" id="velo" hidden></div>
+<aside class="cesta" id="cesta" aria-label="Tu cesta" hidden>
+  <div class="cesta-cab">
+    <h2>Tu cesta</h2>
+    <button type="button" class="cerrar" id="cesta-cerrar" aria-label="Cerrar la cesta">×</button>
+  </div>
+  <div id="cesta-cuerpo"></div>
+</aside>
+
 <footer>
   <div class="wrap">
     <span>© 2026 Lunar de Melocotón · Herencia de la Mercería Paloma del Rocío</span>
-    <span>Venta a través de Vinted</span>
+    <span><a href="condiciones.html">Condiciones de venta y privacidad</a></span>
   </div>
 </footer>
 
@@ -441,7 +492,7 @@ filtros.innerHTML = Object.entries(cols).map(([k,v])=>{
 }).join("");
 function pinta(f){
   grid.innerHTML = piezas.map((x,i)=>({...x,i})).filter(x=>f==="todas"||x.c===f).map(x=>`
-    <a class="card" href="${V}${x.id}" target="_blank" rel="noopener">
+    <article class="card">
       <div class="foto">
         <img class="a" src="img/${x.id}-1.webp?v=5" alt="Pendientes de flamenca ${x.n}" loading="lazy">
         ${x.b?`<img class="b" src="img/${x.id}-2.webp?v=5" alt="" loading="lazy">`:""}
@@ -452,14 +503,142 @@ function pinta(f){
         <div><h3>${x.n}</h3><span class="col">${cols[x.c]}</span></div>
         <span class="precio">${x.p},00 €</span>
       </div>
-      <span class="comprar">Comprar en Vinted ↗</span>
-    </a>`).join("");
+      <div class="acciones">
+        <button type="button" class="btn-cesta${enCesta(x.id)?" en":""}" data-add="${x.id}">${enCesta(x.id)?"En la cesta ✓":"Añadir a la cesta"}</button>
+        <a class="comprar" href="${V}${x.id}" target="_blank" rel="noopener">o en Vinted ↗</a>
+      </div>
+    </article>`).join("");
 }
 filtros.addEventListener("click", e=>{
   const b = e.target.closest("button"); if(!b) return;
   filtros.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed", o===b));
   pinta(b.dataset.f);
 });
+
+/* ================= CESTA + PAYPAL ================= */
+// Pega aquí tu Client ID de PayPal (modo "Live"). Mientras esté vacío, la cesta funciona pero el pago no se muestra.
+const PAYPAL_CLIENT_ID = "";
+const ENVIO = 4.50, ENVIO_GRATIS_DESDE = 25, MAX_POR_MODELO = 3;
+const eur = n => n.toFixed(2).replace(".", ",") + " €";
+const $ = id => document.getElementById(id);
+let cesta = {};
+try { cesta = JSON.parse(localStorage.getItem("lunar-cesta") || "{}") || {}; } catch (e) { cesta = {}; }
+for (const id in cesta) if (!piezas.find(p => p.id === id)) delete cesta[id];
+function guarda() { try { localStorage.setItem("lunar-cesta", JSON.stringify(cesta)); } catch (e) {} }
+function cuentas() {
+  const lineas = Object.entries(cesta).map(([id, q]) => ({ ...piezas.find(p => p.id === id), q }));
+  const sub = lineas.reduce((t, l) => t + l.p * l.q, 0);
+  const env = sub === 0 || sub >= ENVIO_GRATIS_DESDE ? 0 : ENVIO;
+  return { lineas, sub, env, total: sub + env, n: lineas.reduce((t, l) => t + l.q, 0) };
+}
+function filtroActual() { const b = filtros.querySelector('[aria-pressed="true"]'); return b ? b.dataset.f : "todas"; }
+function refresca() {
+  guarda();
+  $("cesta-n").textContent = cuentas().n;
+  pinta(filtroActual());
+  if (!$("cesta").hidden) pintaCesta();
+}
+function abre() { $("cesta").hidden = false; $("velo").hidden = false; $("cesta-abrir").setAttribute("aria-expanded", "true"); pintaCesta(); $("cesta-cerrar").focus(); }
+function cierra() { $("cesta").hidden = true; $("velo").hidden = true; $("cesta-abrir").setAttribute("aria-expanded", "false"); }
+$("cesta-abrir").addEventListener("click", abre);
+$("cesta-cerrar").addEventListener("click", cierra);
+$("velo").addEventListener("click", cierra);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cesta").hidden) cierra(); });
+grid.addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  if (!cesta[b.dataset.add]) cesta[b.dataset.add] = 1;
+  refresca(); abre();
+});
+let nota = "";
+function pintaCesta() {
+  const c = cuentas(), cuerpo = $("cesta-cuerpo");
+  if (!c.lineas.length) { cuerpo.innerHTML = '<p class="vacia">Tu cesta está vacía.<br>Elige un par de la colección.</p>'; return; }
+  const falta = ENVIO_GRATIS_DESDE - c.sub;
+  cuerpo.innerHTML = c.lineas.map(l => `
+    <div class="linea-cesta">
+      <img src="img/${l.id}-1.webp?v=5" alt="">
+      <div><b>${l.n}</b>
+        <span class="cant"><button type="button" data-menos="${l.id}" aria-label="Quitar uno de ${l.n}">−</button><span>${l.q}</span><button type="button" data-mas="${l.id}" aria-label="Añadir otro ${l.n}" ${l.q >= MAX_POR_MODELO ? "disabled" : ""}>+</button>
+        <button type="button" class="quitar" data-quitar="${l.id}">quitar</button></span>
+      </div>
+      <span class="imp">${eur(l.p * l.q)}</span>
+    </div>`).join("") + `
+    <div class="totales">
+      <div><span>Pendientes</span><span>${eur(c.sub)}</span></div>
+      <div><span>Envío a España</span><span>${c.env ? eur(c.env) : "Gratis"}</span></div>
+      <div class="total"><span>Total</span><span>${eur(c.total)}</span></div>
+    </div>
+    <div class="aviso-envio">${falta > 0 ? `Te faltan <b>${eur(falta)}</b> para el envío gratis.` : "¡Tienes el envío gratis!"}
+      <div class="barra"><i style="width:${Math.min(100, c.sub / ENVIO_GRATIS_DESDE * 100)}%"></i></div></div>
+    <div class="nota"><label for="nota-pedido">Nota para el pedido (color que prefieres, fecha del evento…)</label>
+      <textarea id="nota-pedido" maxlength="100"></textarea></div>
+    ${PAYPAL_CLIENT_ID ? '<div id="paypal-botones"></div>' : '<p class="pago-pendiente">El pago con tarjeta estará disponible muy pronto. Mientras tanto, puedes comprar cada par en Vinted.</p>'}
+    <p class="legal-mini">Al pagar aceptas las <a href="condiciones.html">condiciones de venta</a>. Envío solo a España.</p>`;
+  $("nota-pedido").value = nota;
+  $("nota-pedido").addEventListener("input", e => { nota = e.target.value; });
+  if (PAYPAL_CLIENT_ID) montaPayPal();
+}
+$("cesta-cuerpo").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.mas) cesta[t.dataset.mas] = Math.min(MAX_POR_MODELO, cesta[t.dataset.mas] + 1);
+  else if (t.dataset.menos) { cesta[t.dataset.menos]--; if (cesta[t.dataset.menos] <= 0) delete cesta[t.dataset.menos]; }
+  else if (t.dataset.quitar) delete cesta[t.dataset.quitar];
+  else return;
+  refresca();
+});
+
+let sdk = null;
+function cargaSDK() {
+  if (sdk) return sdk;
+  sdk = new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(PAYPAL_CLIENT_ID) + "&currency=EUR&locale=es_ES&components=buttons&enable-funding=card";
+    s.onload = ok; s.onerror = ko; document.head.appendChild(s);
+  });
+  return sdk;
+}
+function montaPayPal() {
+  cargaSDK().then(() => {
+    const cont = $("paypal-botones"); if (!cont) return;
+    cont.innerHTML = "";
+    paypal.Buttons({
+      style: { layout: "vertical", color: "gold", shape: "pill", label: "pay" },
+      createOrder: (data, actions) => {
+        const c = cuentas(), v = n => n.toFixed(2);
+        return actions.order.create({
+          intent: "CAPTURE",
+          purchase_units: [{
+            description: ("Lunar de Melocotón" + (nota ? " · Nota: " + nota : "")).slice(0, 127),
+            amount: { currency_code: "EUR", value: v(c.total),
+              breakdown: { item_total: { currency_code: "EUR", value: v(c.sub) }, shipping: { currency_code: "EUR", value: v(c.env) } } },
+            items: c.lineas.map(l => ({ name: "Pendientes " + l.n, sku: l.id, quantity: String(l.q), category: "PHYSICAL_GOODS",
+              unit_amount: { currency_code: "EUR", value: v(l.p) } }))
+          }],
+          application_context: { brand_name: "Lunar de Melocotón", shipping_preference: "GET_FROM_FILE", locale: "es-ES" }
+        });
+      },
+      onShippingAddressChange: (data, actions) => {
+        if (data.shippingAddress && data.shippingAddress.countryCode !== "ES") return actions.reject(data.errors.COUNTRY_ERROR);
+      },
+      onApprove: (data, actions) => actions.order.capture().then(det => {
+        const nombre = (det.payer && det.payer.name && det.payer.name.given_name) || "";
+        cesta = {}; nota = ""; guarda(); $("cesta-n").textContent = "0"; pinta(filtroActual());
+        $("cesta-cuerpo").innerHTML = `<div class="gracias"><h3>¡Gracias${nombre ? ", " + nombre.replace(/</g, "") : ""}!</h3>
+          <p>Tu pedido está pagado. Te llegará un correo de PayPal con el justificante y te enviaré los pendientes en uno o dos días laborables.</p>
+          <p class="legal-mini">Referencia: ${det.id}</p></div>`;
+      }),
+      onError: () => {
+        $("paypal-botones").insertAdjacentHTML("afterend", '<p class="pago-pendiente">No se ha podido completar el pago. Revisa los datos de la tarjeta o inténtalo de nuevo en unos minutos.</p>');
+      }
+    }).render("#paypal-botones");
+  }).catch(() => {
+    const cont = $("paypal-botones");
+    if (cont) cont.outerHTML = '<p class="pago-pendiente">No se ha podido cargar el pago. Recarga la página o compra el par en Vinted.</p>';
+  });
+}
+function enCesta(id) { return !!cesta[id]; }
+$("cesta-n").textContent = cuentas().n;
+
 pinta("todas");
 </script>
 </body>
