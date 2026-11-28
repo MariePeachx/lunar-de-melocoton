@@ -291,6 +291,9 @@ footer .wrap{font-style:italic}
 .legal-mini{font-size:.9rem;color:var(--gris);margin-top:12px}
 .legal-mini a{color:inherit}
 @media (max-width:900px){.top .wrap{flex-wrap:nowrap}}
+.card .aviso-stock{position:absolute;left:12px;bottom:12px;background:var(--papel);color:var(--rosa);font-family:var(--mono);font-size:.9rem;padding:2px 9px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.card .aviso-stock.agotado{background:var(--rosa-suave);color:var(--clara)}
+.btn-cesta:disabled{background:var(--linea);color:var(--gris);cursor:default;filter:none}
 </style>
 </head>
 <body>
@@ -458,6 +461,6 @@ footer .wrap{font-style:italic}
   </div>
 </footer>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

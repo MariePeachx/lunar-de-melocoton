@@ -20,6 +20,9 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const pagoActivo = !!(PAYPAL_CLIENT_ID && API_PAGOS);
 
 let piezas = [];
+let stock = {};   // pares disponibles por id
+const queda = id => (stock[id] ?? 0);
+const maxDe = id => Math.min(MAX_POR_MODELO, queda(id));
 let cesta = {};
 let nota = "";
 const grid = $("grid"), filtros = $("filtros");
@@ -42,13 +45,16 @@ function pinta(f) {
         ${x.b ? `<img class="b" src="img/${esc(x.id)}-2.webp?v=5" alt="" loading="lazy">` : ""}
         <span class="ref">REF. ${String(x.i + 1).padStart(3, "0")}</span>
         ${x.v ? `<span class="colores">${esc(x.v)}</span>` : ""}
+        ${queda(x.id) === 0 ? '<span class="aviso-stock agotado">Agotado</span>' : queda(x.id) === 1 ? '<span class="aviso-stock">Última unidad</span>' : ""}
       </div>
       <div class="info">
         <div><h3>${esc(x.n)}</h3><span class="col">${cols[x.c] || ""}</span></div>
         <span class="precio">${eur(x.p)}</span>
       </div>
       <div class="acciones">
-        <button type="button" class="btn-cesta${enCesta(x.id) ? " en" : ""}" data-add="${esc(x.id)}">${enCesta(x.id) ? "En la cesta ✓" : "Añadir a la cesta"}</button>
+        ${queda(x.id) === 0
+          ? '<button type="button" class="btn-cesta" disabled>Agotado</button>'
+          : `<button type="button" class="btn-cesta${enCesta(x.id) ? " en" : ""}" data-add="${esc(x.id)}">${enCesta(x.id) ? "En la cesta ✓" : "Añadir a la cesta"}</button>`}
         <a class="comprar" href="${V}${encodeURIComponent(x.id)}" target="_blank" rel="noopener">o en Vinted ↗</a>
       </div>
     </article>`).join("");
@@ -77,7 +83,7 @@ function pintaCesta() {
     <div class="linea-cesta">
       <img src="img/${esc(l.id)}-1.webp?v=5" alt="">
       <div><b>${esc(l.n)}</b>
-        <span class="cant"><button type="button" data-menos="${esc(l.id)}" aria-label="Quitar uno de ${esc(l.n)}">−</button><span>${l.q}</span><button type="button" data-mas="${esc(l.id)}" aria-label="Añadir otro ${esc(l.n)}" ${l.q >= MAX_POR_MODELO ? "disabled" : ""}>+</button>
+        <span class="cant"><button type="button" data-menos="${esc(l.id)}" aria-label="Quitar uno de ${esc(l.n)}">−</button><span>${l.q}</span><button type="button" data-mas="${esc(l.id)}" aria-label="Añadir otro ${esc(l.n)}" ${l.q >= maxDe(l.id) ? "disabled" : ""}>+</button>
         <button type="button" class="quitar" data-quitar="${esc(l.id)}">quitar</button></span>
       </div>
       <span class="imp">${eur(l.p * l.q)}</span>
@@ -128,7 +134,7 @@ function montaPayPal() {
         errorPago("");
         const items = Object.entries(cesta).map(([id, q]) => ({ id, q }));
         return llamaServidor("/orden", { items, nota }).then(d => d.id)
-          .catch(e => { errorPago(e.message); throw e; });
+          .catch(e => { errorPago(e.message); actualizaStock(); throw e; });
       },
       onShippingAddressChange: (data, actions) => {
         if (data.shippingAddress && data.shippingAddress.countryCode !== "ES") return actions.reject(data.errors.COUNTRY_ERROR);
@@ -138,7 +144,7 @@ function montaPayPal() {
         $("cesta-cuerpo").innerHTML = `<div class="gracias"><h3>¡Gracias${det.nombre ? ", " + esc(det.nombre) : ""}!</h3>
           <p>Tu pedido está pagado. Te llegará un correo de PayPal con el justificante y te enviaré los pendientes en uno o dos días laborables.</p>
           <p class="legal-mini">Referencia: ${esc(det.id)}</p></div>`;
-      }).catch(e => errorPago(e.message)),
+      }).then(actualizaStock).catch(e => { errorPago(e.message); actualizaStock(); }),
       onError: () => errorPago("No se ha podido completar el pago. Revisa los datos de la tarjeta o inténtalo de nuevo en unos minutos.")
     }).render("#paypal-botones");
   }).catch(() => {
@@ -155,12 +161,12 @@ filtros.addEventListener("click", e => {
 });
 grid.addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if (!b) return;
-  if (!cesta[b.dataset.add]) cesta[b.dataset.add] = 1;
+  if (!cesta[b.dataset.add] && queda(b.dataset.add) > 0) cesta[b.dataset.add] = 1;
   refresca(); abre();
 });
 $("cesta-cuerpo").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.mas) cesta[t.dataset.mas] = Math.min(MAX_POR_MODELO, cesta[t.dataset.mas] + 1);
+  if (t.dataset.mas) cesta[t.dataset.mas] = Math.min(maxDe(t.dataset.mas), cesta[t.dataset.mas] + 1);
   else if (t.dataset.menos) { cesta[t.dataset.menos]--; if (cesta[t.dataset.menos] <= 0) delete cesta[t.dataset.menos]; }
   else if (t.dataset.quitar) delete cesta[t.dataset.quitar];
   else return;
@@ -171,18 +177,32 @@ $("cesta-cerrar").addEventListener("click", cierra);
 $("velo").addEventListener("click", cierra);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cesta").hidden) cierra(); });
 
+// ---- Stock: el servidor sabe lo vendido por la web ----
+function ajustaCesta() {
+  for (const id in cesta) {
+    const q = Number(cesta[id]);
+    if (!piezas.find(p => p.id === id) || !Number.isInteger(q) || q < 1 || maxDe(id) < 1) delete cesta[id];
+    else cesta[id] = Math.min(q, maxDe(id));
+  }
+}
+function actualizaStock() {
+  if (!API_PAGOS) return;
+  fetch(API_PAGOS.replace(/\/$/, "") + "/stock")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { if (d && d.stock) { stock = { ...stock, ...d.stock }; ajustaCesta(); guarda(); $("cesta-n").textContent = cuentas().n; pinta(filtroActual()); if (!$("cesta").hidden) pintaCesta(); } })
+    .catch(() => {});
+}
+
 // ---- Arranque ----
 fetch("catalogo.json?v=" + Date.now().toString().slice(0, -5))
   .then(r => r.json())
   .then(d => {
     piezas = Array.isArray(d.piezas) ? d.piezas : [];
+    stock = Object.fromEntries(piezas.map(p => [p.id, Number.isInteger(p.u) ? p.u : 1]));
     try { cesta = JSON.parse(localStorage.getItem("lunar-cesta") || "{}") || {}; } catch (e) { cesta = {}; }
-    for (const id in cesta) {
-      const q = Number(cesta[id]);
-      if (!piezas.find(p => p.id === id) || !Number.isInteger(q) || q < 1) delete cesta[id];
-      else cesta[id] = Math.min(q, MAX_POR_MODELO);
-    }
+    ajustaCesta();
     pintaFiltros(); pinta("todas");
     $("cesta-n").textContent = cuentas().n;
+    actualizaStock();
   })
   .catch(() => { grid.innerHTML = '<p class="vacia">No se ha podido cargar la colección. Recarga la página.</p>'; });

@@ -1,24 +1,28 @@
 {
+ "_ayuda": "u = unidades que tienes de ese par. Si vendes uno en Vinted, réstale 1. Si encuentras más, súmalas. Las ventas de la web las descuenta el servidor solo.",
  "piezas": [
   {
    "id": "9454868949",
    "n": "Hada Madrina",
    "c": "aros",
    "p": 6,
-   "b": true
+   "b": true,
+   "u": 1
   },
   {
    "id": "9455099362",
    "n": "Flora",
    "c": "color",
    "p": 4,
-   "b": true
+   "b": true,
+   "u": 1
   },
   {
    "id": "9454607013",
    "n": "Alcazaba",
    "c": "filigrana",
-   "p": 6
+   "p": 6,
+   "u": 1
   },
   {
    "id": "9454184181",
@@ -26,38 +30,44 @@
    "c": "lagrimas",
    "p": 4,
    "b": true,
-   "v": "Varios colores"
+   "v": "Varios colores",
+   "u": 1
   },
   {
    "id": "9454990103",
    "n": "Luna",
    "c": "aros",
-   "p": 6
+   "p": 6,
+   "u": 1
   },
   {
    "id": "9454622669",
    "n": "Paloma",
    "c": "filigrana",
-   "p": 7
+   "p": 7,
+   "u": 1
   },
   {
    "id": "9453699367",
    "n": "Rosario Carmín · cierre click",
    "c": "lagrimas",
    "p": 4,
-   "v": "Rojo y rosa"
+   "v": "Rojo y rosa",
+   "u": 1
   },
   {
    "id": "9455073945",
    "n": "Turquesa",
    "c": "filigrana",
-   "p": 4
+   "p": 4,
+   "u": 1
   },
   {
    "id": "9454077366",
    "n": "Ana",
    "c": "filigrana",
-   "p": 7
+   "p": 7,
+   "u": 1
   },
   {
    "id": "9454670923",
@@ -65,21 +75,24 @@
    "c": "aros",
    "p": 3,
    "b": true,
-   "v": "3 colores"
+   "v": "3 colores",
+   "u": 1
   },
   {
    "id": "9453717385",
    "n": "Rosario Coral · cierre click",
    "c": "lagrimas",
    "p": 4,
-   "v": "Rojo y rosa"
+   "v": "Rojo y rosa",
+   "u": 1
   },
   {
    "id": "9455027054",
    "n": "Cleopatra I",
    "c": "filigrana",
    "p": 5,
-   "b": true
+   "b": true,
+   "u": 1
   },
   {
    "id": "9454724331",
@@ -87,13 +100,15 @@
    "c": "filigrana",
    "p": 6,
    "b": true,
-   "v": "Varios colores"
+   "v": "Varios colores",
+   "u": 1
   },
   {
    "id": "9454938328",
    "n": "Esmeralda Verde",
    "c": "aros",
-   "p": 4
+   "p": 4,
+   "u": 1
   },
   {
    "id": "9454008803",
@@ -101,19 +116,22 @@
    "c": "lagrimas",
    "p": 4,
    "b": true,
-   "v": "Varios colores"
+   "v": "Varios colores",
+   "u": 1
   },
   {
    "id": "9454741425",
    "n": "Nieves",
    "c": "color",
-   "p": 5
+   "p": 5,
+   "u": 1
   },
   {
    "id": "9454203094",
    "n": "Rosa",
    "c": "filigrana",
-   "p": 5
+   "p": 5,
+   "u": 1
   },
   {
    "id": "9454968822",
@@ -121,7 +139,8 @@
    "c": "aros",
    "p": 5,
    "b": true,
-   "v": "Varios colores"
+   "v": "Varios colores",
+   "u": 1
   },
   {
    "id": "9454122725",
@@ -129,7 +148,8 @@
    "c": "color",
    "p": 5,
    "b": true,
-   "v": "Varios colores"
+   "v": "Varios colores",
+   "u": 1
   },
   {
    "id": "9454925395",
@@ -137,19 +157,22 @@
    "c": "lagrimas",
    "p": 4,
    "b": true,
-   "v": "3 colores"
+   "v": "3 colores",
+   "u": 1
   },
   {
    "id": "9454781440",
    "n": "Valentina",
    "c": "color",
-   "p": 4
+   "p": 4,
+   "u": 1
   },
   {
    "id": "9455017316",
    "n": "Cleopatra II",
    "c": "filigrana",
-   "p": 5
+   "p": 5,
+   "u": 1
   }
  ]
 }
