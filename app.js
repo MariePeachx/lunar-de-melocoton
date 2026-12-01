@@ -13,7 +13,9 @@ const ENVIO = 4.50, ENVIO_GRATIS_DESDE = 25, MAX_POR_MODELO = 3;
 // -----------------------------------------------------------------------------
 
 const V = "https://www.vinted.es/items/";
-const cols = { todas: "Todas", aros: "Aros", lagrimas: "Lágrimas", filigrana: "Filigrana dorada", color: "Color y lazo" };
+const cols = { todas: "Todas", aros: "Aros", lagrimas: "Lágrimas", filigrana: "Filigrana dorada", color: "Color y lazo", tirantes: "Tirantes" };
+// Enlace a Vinted: el campo "vid" o, si el id es numérico, el propio id.
+const vintedDe = x => x.vid || (/^\d+$/.test(x.id) ? x.id : "");
 const $ = id => document.getElementById(id);
 const eur = n => n.toFixed(2).replace(".", ",") + " €";
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -41,7 +43,7 @@ function pinta(f) {
   grid.innerHTML = piezas.map((x, i) => ({ ...x, i })).filter(x => f === "todas" || x.c === f).map(x => `
     <article class="card">
       <div class="foto">
-        <img class="a" src="img/${esc(x.id)}-1.webp?v=5" alt="Pendientes de flamenca ${esc(x.n)}" loading="lazy">
+        <img class="a" src="img/${esc(x.id)}-1.webp?v=5" alt="${x.c === "tirantes" ? "" : "Pendientes de flamenca "}${esc(x.n)}" loading="lazy">
         ${x.b ? `<img class="b" src="img/${esc(x.id)}-2.webp?v=5" alt="" loading="lazy">` : ""}
         <span class="ref">REF. ${String(x.i + 1).padStart(3, "0")}</span>
         ${x.v ? `<span class="colores">${esc(x.v)}</span>` : ""}
@@ -55,7 +57,7 @@ function pinta(f) {
         ${queda(x.id) === 0
           ? '<button type="button" class="btn-cesta" disabled>Agotado</button>'
           : `<button type="button" class="btn-cesta${enCesta(x.id) ? " en" : ""}" data-add="${esc(x.id)}">${enCesta(x.id) ? "En la cesta ✓" : "Añadir a la cesta"}</button>`}
-        <a class="comprar" href="${V}${encodeURIComponent(x.id)}" target="_blank" rel="noopener">o en Vinted ↗</a>
+        ${vintedDe(x) ? `<a class="comprar" href="${V}${encodeURIComponent(vintedDe(x))}" target="_blank" rel="noopener">o en Vinted ↗</a>` : ""}
       </div>
     </article>`).join("");
 }

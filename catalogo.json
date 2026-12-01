@@ -173,6 +173,121 @@
    "c": "filigrana",
    "p": 5,
    "u": 1
+  },
+  {
+   "id": "vega-verde",
+   "n": "Vega Verde",
+   "c": "lagrimas",
+   "p": 4,
+   "u": 1
+  },
+  {
+   "id": "cleopatra-verde",
+   "n": "Cleopatra Verde",
+   "c": "filigrana",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "alhambra",
+   "n": "Alhambra",
+   "c": "filigrana",
+   "p": 6,
+   "u": 1
+  },
+  {
+   "id": "valeria-verde",
+   "n": "Valeria Verde",
+   "c": "aros",
+   "p": 3,
+   "u": 1
+  },
+  {
+   "id": "paloma-verde",
+   "n": "Paloma Verde",
+   "c": "filigrana",
+   "p": 7,
+   "u": 1
+  },
+  {
+   "id": "nieves-verde-agua",
+   "n": "Nieves Verde Agua",
+   "c": "color",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "nieves-pistacho",
+   "n": "Nieves Pistacho",
+   "c": "color",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "marisma",
+   "n": "Marisma",
+   "c": "color",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "gema-verde",
+   "n": "Gema Verde",
+   "c": "lagrimas",
+   "p": 4,
+   "u": 1
+  },
+  {
+   "id": "almonte",
+   "n": "Almonte",
+   "c": "color",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "retama",
+   "n": "Retama",
+   "c": "color",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "valentina-oliva",
+   "n": "Valentina Oliva",
+   "c": "color",
+   "p": 4,
+   "u": 1
+  },
+  {
+   "id": "maria-verde",
+   "n": "María Verde",
+   "c": "color",
+   "p": 5,
+   "u": 1
+  },
+  {
+   "id": "tirantes-rocio",
+   "n": "Tirantes Rocío",
+   "c": "tirantes",
+   "p": 12,
+   "u": 1,
+   "b": true
+  },
+  {
+   "id": "tirantes-verdiblancos",
+   "n": "Tirantes Verdiblancos",
+   "c": "tirantes",
+   "p": 12,
+   "u": 1,
+   "b": true
+  },
+  {
+   "id": "tirantes-rojigualdos",
+   "n": "Tirantes Rojigualdos",
+   "c": "tirantes",
+   "p": 12,
+   "u": 1,
+   "b": true
   }
  ]
 }
